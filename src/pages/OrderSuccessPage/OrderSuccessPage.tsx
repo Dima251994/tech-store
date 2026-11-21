@@ -1,6 +1,13 @@
 import { useLocation } from "react-router-dom";
-import type { CartItem } from "../../context/CartContext";
-import "./OrderSuccessPage..css";
+// import type { CartItem } from "../../context/CartContext";
+import "./OrderSuccessPage.css";
+
+type OrderItem = {
+  productId: number;
+  name: string;
+  quantity: number;
+  price: number;
+};
 
 function OrderSuccessPage() {
   const location = useLocation();
@@ -25,16 +32,13 @@ function OrderSuccessPage() {
       </p>
       <p>Дата замовлення: {new Date(order.createdAt).toLocaleString()}</p>
       <p>Ваше замовлення</p>
-      {order.items.map((item: CartItem) => (
-        <div className="order-item" key={item.product.id}>
-          <p>Назва продукту: {item.product.name}</p>
-          <p>
-            Ціна за одиницю: {item.product.price.toLocaleString("uk-UA")} грн
-          </p>
+      {order.items.map((item: OrderItem) => (
+        <div className="order-item" key={item.productId}>
+          <p>Назва продукту: {item.name}</p>
+          <p>Ціна за одиницю: {item.price.toLocaleString("uk-UA")} грн</p>
           <p>Кількість: {item.quantity}</p>
           <p>
-            Сума: {(item.product.price * item.quantity).toLocaleString("uk-UA")}{" "}
-            грн
+            Сума: {(item.price * item.quantity).toLocaleString("uk-UA")} грн
           </p>
         </div>
       ))}

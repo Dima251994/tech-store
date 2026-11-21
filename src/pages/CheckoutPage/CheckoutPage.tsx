@@ -12,11 +12,15 @@ function CheckoutPage() {
     paymentMethod: "cod",
   });
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [cart, setCart] = useCart();
   const navigate = useNavigate();
 
-  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (isSubmitting) return;
 
     if (cart.length === 0) {
       alert("Ваш кошик порожній!");
@@ -73,19 +77,41 @@ function CheckoutPage() {
 
     const order = {
       customer: orderData,
-      items: cart,
-      total: cart.reduce(
-        (sum, item) => sum + item.product.price * item.quantity,
-        0,
-      ),
-      createdAt: new Date().toISOString(),
+      items: cart.map((item) => ({
+        productId: item.product.id,
+        quantity: item.quantity,
+      })),
     };
 
-    setCart([]);
+    try {
+      setIsSubmitting(true);
+      const response = await fetch("http://localhost:5000/api/orders", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(order),
+      });
 
-    navigate("/order-success", {
-      state: { order },
-    });
+      if (!response.ok) {
+        throw new Error(`Помилка сервера: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      setCart([]);
+
+      navigate("/order-success", {
+        state: { order: data.order },
+      });
+
+      return data;
+    } catch (error) {
+      console.error("Не вдалося відправити замовлення:", error);
+      alert("Не вдалося оформити замовлення. Спробуйте ще раз.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -160,7 +186,9 @@ function CheckoutPage() {
             </select>
           </div>
 
-          <button type="submit">Оформити замовлення</button>
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Оформлюємо..." : "Оформити замовлення"}
+          </button>
         </form>
       </div>
     </>

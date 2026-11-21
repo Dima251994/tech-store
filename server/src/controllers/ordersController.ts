@@ -106,7 +106,8 @@ export const createOrder = async (
       }
 
       return {
-        productId: item.productId,
+        productId: dbProduct.id,
+        name: dbProduct.name,
         quantity: item.quantity,
         price: Number(dbProduct.price), // Беремо актуальну ціну з бази даних
       };
@@ -122,7 +123,7 @@ export const createOrder = async (
     total
   )
   VALUES ($1, $2, $3, $4, $5, $6)
-  RETURNING id`,
+  RETURNING id, created_at AS "createdAt"`,
       [
         customer.fullName,
         customer.phone,
@@ -134,6 +135,7 @@ export const createOrder = async (
     );
 
     const orderId = orderResult.rows[0].id;
+    const createdAt = orderResult.rows[0].createdAt;
 
     for (const item of orderItems) {
       const itemQuery = `
@@ -176,8 +178,9 @@ export const createOrder = async (
       message: "Замовлення успішно створено",
       order: {
         id: orderId,
+        createdAt,
         customer,
-        items,
+        items: orderItems,
         total,
       },
     });
