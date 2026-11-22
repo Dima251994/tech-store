@@ -1,29 +1,7 @@
+import { CartContext } from "./CartContextValue";
 import type { Product } from "../types/product";
-import {
-  type ReactNode,
-  type SetStateAction,
-  type Dispatch,
-  useState,
-  createContext,
-  useContext,
-  useEffect,
-} from "react";
-
-export type CartItem = {
-  product: Product;
-  quantity: number;
-};
-
-type CartContextType = [
-  CartItem[],
-  Dispatch<SetStateAction<CartItem[]>>,
-  addToCart: (product: Product) => void,
-  removeFromCart: (productId: number) => void,
-  increaseQuantity: (productId: number) => void,
-  decreaseQuantity: (productId: number) => void,
-];
-
-const CartContext = createContext<CartContextType | null>(null);
+import type { CartItem } from "../types/cart";
+import { type ReactNode, useState, useEffect } from "react";
 
 const CartProvider = ({ children }: { children: ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>(() => {
@@ -119,16 +97,6 @@ const CartProvider = ({ children }: { children: ReactNode }) => {
       {children}
     </CartContext.Provider>
   );
-};
-
-export const useCart = (): CartContextType => {
-  const context = useContext(CartContext);
-
-  if (!context) {
-    throw new Error("значення немає");
-  }
-
-  return context;
 };
 
 export default CartProvider;

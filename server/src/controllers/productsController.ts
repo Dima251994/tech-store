@@ -69,7 +69,7 @@ interface CreateProductBody {
 }
 
 export const createProduct = async (
-  req: Request<{}, {}, CreateProductBody>,
+  req: Request<Record<string, never>, unknown, CreateProductBody>,
   res: Response,
 ) => {
   const { name, price } = req.body;
@@ -106,7 +106,7 @@ interface UpdateProductBody {
 }
 
 export const updateProduct = async (
-  req: Request<{ id: string }, {}, UpdateProductBody>,
+  req: Request<{ id: string }, unknown, UpdateProductBody>,
   res: Response,
 ) => {
   const productId = Number(req.params.id);

@@ -16,7 +16,7 @@ type CreateOrderBody = {
 };
 
 export const createOrder = async (
-  req: Request<{}, {}, CreateOrderBody>,
+  req: Request<Record<string, never>, unknown, CreateOrderBody>,
   res: Response,
 ) => {
   const { customer, items } = req.body;
