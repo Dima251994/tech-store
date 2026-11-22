@@ -1,75 +1,143 @@
-# React + TypeScript + Vite
+# TechStore
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Інтернет-магазин електроніки, створений для практичного застосування React, TypeScript, Node.js, Express та PostgreSQL.
 
-Currently, two official plugins are available:
+## Про проєкт
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+TechStore — навчальний full-stack проєкт інтернет-магазину, у якому реалізовано каталог товарів, пошук, фільтрацію, сортування, кошик та оформлення замовлень.
 
-## React Compiler
+Frontend взаємодіє з backend через REST API, а дані зберігаються в PostgreSQL.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Технології
 
-## Expanding the ESLint configuration
+### Frontend
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React
+- TypeScript
+- Vite
+- React Router
+- Context API
+- CSS
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Backend
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Node.js
+- Express
+- TypeScript
+- PostgreSQL
+- node-postgres (`pg`)
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Реалізований функціонал
 
+- Перегляд каталогу товарів.
+- Пошук товарів за назвою.
+- Фільтрація за категорією та ціною.
+- Сортування за ціною та назвою.
+- Сторінка з детальною інформацією про товар.
+- Додавання товарів до кошика.
+- Зміна кількості товарів у кошику.
+- Збереження кошика після перезавантаження сторінки.
+- Перевірка доступної кількості товарів.
+- Оформлення замовлення.
+- Збереження замовлень у PostgreSQL.
+- Перевірка актуальних залишків товарів на сервері.
+- Транзакційне створення замовлення та оновлення залишків.
+
+## Структура проєкту
+
+```text
+tech-store/
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── controllers/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   └── utils/
+│   ├── package.json
+│   └── tsconfig.json
+│
+├── src/
+│   ├── components/
+│   ├── context/
+│   ├── data/
+│   ├── pages/
+│   ├── types/
+│   ├── App.css
+│   ├── App.tsx
+│   └── main.tsx
+│
+├── package.json
+└── README.md
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## Запуск проєкту
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### 1. Клонування репозиторію
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone <repository-url>
+cd tech-store
 ```
+
+### 2. Встановлення залежностей frontend
+
+У кореневій папці проєкту:
+
+```bash
+npm install
+```
+
+### 3. Встановлення залежностей backend
+
+```bash
+cd server
+npm install
+```
+
+### 4. Налаштування бази даних
+
+Для роботи backend потрібен PostgreSQL.
+
+Необхідно створити базу даних, налаштувати таблиці та змінні середовища для підключення до PostgreSQL у файлі `server/.env`.
+
+### 5. Запуск backend
+
+У першому терміналі, перебуваючи в папці `server`:
+
+```bash
+npm run dev
+```
+
+### 6. Запуск frontend
+
+У другому терміналі, повернувшись до кореневої папки проєкту:
+
+```bash
+npm run dev
+```
+
+### Додаткові команди frontend
+
+Перевірка TypeScript та створення production-збірки:
+
+```bash
+npm run build
+```
+
+Перевірка коду за допомогою ESLint:
+
+```bash
+npm run lint
+```
+
+## Безпека
+
+- Дані підключення до бази даних зберігаються у змінних середовища backend.
+- Файли `.env` не повинні потрапляти до Git.
+- Frontend не підключається до PostgreSQL напряму.
+- Перевірка цін та наявності товарів виконується на сервері.
+
+## Статус проєкту
+
+Основний функціонал інтернет-магазину реалізований. Проєкт перебуває на етапі фіналізації та підготовки до публікації.
