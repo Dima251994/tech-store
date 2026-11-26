@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import type { Product } from "../../types/product";
 import "./ProductCard.css";
-import { useCart } from "../../context/CartContext";
+import { useCart } from "../../context/useCart";
 
 type ProductCardProps = {
   product: Product;

@@ -1,11 +1,15 @@
 import { Link } from "react-router-dom";
-import { useCart } from "../../context/CartContext";
+import { useCart } from "../../context/useCart";
+import type { CartItem } from "../../types/cart";
 import "./Header.css";
 
 function Header() {
   const [cart] = useCart();
 
-  const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
+  const totalQuantity = cart.reduce(
+    (total: number, item: CartItem) => total + item.quantity,
+    0,
+  );
 
   return (
     <header className="header">

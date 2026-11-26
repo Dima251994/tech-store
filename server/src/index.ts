@@ -1,6 +1,7 @@
 import express from "express";
 import productsRouter from "./routes/productsRouter.js";
 import ordersRouter from "./routes/ordersRouter.js";
+import authRouter from "./routes/authRouter.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import "./config/database.js";
 import cors from "cors";
@@ -9,6 +10,7 @@ const app = express();
 app.use(cors());
 
 app.use(express.json());
+app.use(authRouter);
 app.use(productsRouter);
 app.use(ordersRouter);
 app.use(errorHandler);
