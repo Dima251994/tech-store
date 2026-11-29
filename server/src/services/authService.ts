@@ -65,3 +65,36 @@ export const registerUser = async (email: string, password: string) => {
 
   return createdUser;
 };
+
+export interface SafeUser {
+  id: number;
+  email: string;
+  role: "user" | "admin";
+}
+
+export const loginUser = async (
+  email: string,
+  password: string,
+): Promise<SafeUser> => {
+  const normalizedEmail = email.trim().toLowerCase();
+
+  const existingUser = await findUserByEmail(normalizedEmail);
+  if (!existingUser) {
+    throw new AppError(401, "Invalid email or password");
+  }
+
+  const isPasswordValid = await bcrypt.compare(
+    password,
+    existingUser.password_hash,
+  );
+
+  if (!isPasswordValid) {
+    throw new AppError(401, "Invalid email or password");
+  }
+
+  return {
+    id: existingUser.id,
+    email: existingUser.email,
+    role: existingUser.role,
+  };
+};

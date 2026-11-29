@@ -1,5 +1,6 @@
-import { registerUser } from "../services/authService.js";
+import { registerUser, loginUser } from "../services/authService.js";
 import { AppError } from "../utils/AppError.js";
+import { generateToken } from "../utils/jwt.js";
 
 import type { Request, Response, NextFunction } from "express";
 
@@ -32,6 +33,46 @@ export const register = async (
       id: createdUser.id,
       email: createdUser.email,
       created_at: createdUser.created_at,
+    });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+export const login = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { email, password } = req.body;
+
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
+      return next(new AppError(400, "Email and password are required"));
+    }
+
+    const cleanEmail = email.trim().toLowerCase();
+
+    const user = await loginUser(cleanEmail, password);
+
+    const token = generateToken(user);
+
+    res.cookie("token", token, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 60 * 60 * 1000,
+    });
+
+    res.status(200).json({
+      id: user.id,
+      email: user.email,
+      role: user.role,
     });
   } catch (error) {
     return next(error);
