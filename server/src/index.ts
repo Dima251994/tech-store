@@ -6,10 +6,13 @@ import { errorHandler } from "./middleware/errorHandler.js";
 import "./config/database.js";
 import cors from "cors";
 
-const app = express();
-app.use(cors());
+import cookieParser from "cookie-parser";
 
+const app = express();
+
+app.use(cors());
 app.use(express.json());
+app.use(cookieParser());
 app.use(authRouter);
 app.use(productsRouter);
 app.use(ordersRouter);
