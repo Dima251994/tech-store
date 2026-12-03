@@ -28,6 +28,23 @@ export const findUserByEmail = async (email: string) => {
   return result.rows[0] ?? null;
 };
 
+export const findUserById = async (id: number) => {
+  if (!Number.isInteger(id) || id <= 0) {
+    return null;
+  }
+
+  const query = `
+    SELECT *
+    FROM users
+    WHERE id = $1
+    LIMIT 1
+  `;
+
+  const result = await pool.query<User>(query, [id]);
+
+  return result.rows[0] ?? null;
+};
+
 export interface CreatedUser {
   id: number;
   email: string;
@@ -90,6 +107,20 @@ export const loginUser = async (
 
   if (!isPasswordValid) {
     throw new AppError(401, "Invalid email or password");
+  }
+
+  return {
+    id: existingUser.id,
+    email: existingUser.email,
+    role: existingUser.role,
+  };
+};
+
+export const getUserById = async (id: number): Promise<SafeUser | null> => {
+  const existingUser = await findUserById(id);
+
+  if (!existingUser) {
+    return null;
   }
 
   return {

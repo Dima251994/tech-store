@@ -1,4 +1,8 @@
-import { registerUser, loginUser } from "../services/authService.js";
+import {
+  registerUser,
+  loginUser,
+  getUserById,
+} from "../services/authService.js";
 import { AppError } from "../utils/AppError.js";
 import { generateToken } from "../utils/jwt.js";
 
@@ -74,6 +78,30 @@ export const login = async (
       email: user.email,
       role: user.role,
     });
+  } catch (error) {
+    return next(error);
+  }
+};
+
+export const getMe = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const userId = req.user?.id;
+
+    if (!userId) {
+      return next(new AppError(401, "Authentication required"));
+    }
+
+    const user = await getUserById(userId);
+
+    if (!user) {
+      return next(new AppError(404, "User not found"));
+    }
+
+    return res.status(200).json(user);
   } catch (error) {
     return next(error);
   }
