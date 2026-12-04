@@ -1,5 +1,4 @@
 import { Routes, Route } from "react-router-dom";
-import "./App.css";
 import Footer from "./components/Footer/Footer";
 import Header from "./components/Header/Header";
 import CatalogPage from "./pages/CatalogPage/CatalogPage";
@@ -7,6 +6,8 @@ import ProductPage from "./pages/ProductPage/ProductPage";
 import CartPage from "./pages/CartPage/CartPage";
 import CheckoutPage from "./pages/CheckoutPage/CheckoutPage";
 import OrderSuccessPage from "./pages/OrderSuccessPage/OrderSuccessPage";
+
+import LoginPage from "./pages/LoginPage/LoginPage";
 
 function App() {
   return (
@@ -18,6 +19,9 @@ function App() {
         <Route path="/cart" element={<CartPage />} />
         <Route path="/checkout" element={<CheckoutPage />} />
         <Route path="/order-success" element={<OrderSuccessPage />} />
+
+        <Route path="/login" element={<LoginPage />} />
+
         <Route path="*" element={<p>Сторінку не знайдено</p>} />
       </Routes>
       <Footer />
