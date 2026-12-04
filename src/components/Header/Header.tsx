@@ -20,6 +20,26 @@ function Header() {
     0,
   );
 
+  const handleLogout = async () => {
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/logout", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        throw new Error("Не вдалося вийти з акаунта");
+      }
+
+      auth.setUser(null);
+    } catch (error) {
+      console.error("Помилка виходу:", error);
+    }
+  };
+
   return (
     <header className="header">
       <h1>TechStore</h1>
@@ -30,7 +50,10 @@ function Header() {
         &#128722; Кошик {totalQuantity}
       </Link>
       {auth.isLoading ? null : auth.user ? (
-        <span>{auth.user.email}</span>
+        <>
+          <span>{auth.user.email}</span>
+          <button onClick={handleLogout}>Вийти</button>
+        </>
       ) : (
         <Link to="/login" className="nav-link">
           Увійти
