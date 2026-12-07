@@ -8,6 +8,7 @@ import CheckoutPage from "./pages/CheckoutPage/CheckoutPage";
 import OrderSuccessPage from "./pages/OrderSuccessPage/OrderSuccessPage";
 
 import LoginPage from "./pages/LoginPage/LoginPage";
+import AccountPage from "./pages/AccountPage/AccountPage";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Route path="/order-success" element={<OrderSuccessPage />} />
 
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/account" element={<AccountPage />} />
 
         <Route path="*" element={<p>Сторінку не знайдено</p>} />
       </Routes>
