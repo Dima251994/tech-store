@@ -21,6 +21,8 @@ export const createOrder = async (
 ) => {
   const { customer, items } = req.body;
 
+  const userId = req.user?.id ?? null;
+
   if (!customer || !items || items.length === 0) {
     return res.status(400).json({
       message: "Invalid order data",
@@ -120,9 +122,10 @@ export const createOrder = async (
     city,
     address,
     payment_method,
-    total
+    total,
+    user_id
   )
-  VALUES ($1, $2, $3, $4, $5, $6)
+  VALUES ($1, $2, $3, $4, $5, $6, $7)
   RETURNING id, created_at AS "createdAt"`,
       [
         customer.fullName,
@@ -131,6 +134,7 @@ export const createOrder = async (
         customer.address,
         customer.paymentMethod,
         total,
+        userId,
       ],
     );
 

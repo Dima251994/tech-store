@@ -50,3 +50,40 @@ export const authenticate = (
     });
   }
 };
+
+export const optionalAuthenticate = (
+  req: Request,
+  _res: Response,
+  next: NextFunction,
+) => {
+  const token = req.cookies?.token;
+
+  // Якщо токена немає — продовжуємо як гість
+  if (!token) {
+    return next();
+  }
+
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET);
+
+    // Перевіряємо, чи правильні дані всередині токена
+    if (
+      typeof decoded === "string" ||
+      typeof decoded.id !== "number" ||
+      (decoded.role !== "user" && decoded.role !== "admin")
+    ) {
+      return next();
+    }
+
+    // Якщо токен валідний — додаємо користувача до request
+    req.user = {
+      id: decoded.id,
+      role: decoded.role,
+    };
+
+    return next();
+  } catch (error) {
+    // Недійсний або прострочений токен — продовжуємо як гість
+    return next();
+  }
+};
