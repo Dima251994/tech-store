@@ -195,3 +195,32 @@ export const createOrder = async (
     client.release();
   }
 };
+
+export const getMyOrders = async (req: Request, res: Response) => {
+  try {
+    const userId = req.user?.id;
+
+    if (!userId) {
+      return res.status(401).json({ message: "Необхідна авторизація" });
+    }
+
+    const sql = `
+      SELECT
+        id,
+        created_at AS "createdAt",
+        total,
+        payment_method AS "paymentMethod"
+      FROM orders
+      WHERE user_id = $1
+      ORDER BY created_at DESC
+    `;
+
+    const result = await pool.query(sql, [userId]);
+
+    return res.status(200).json(result.rows);
+  } catch (error) {
+    return res
+      .status(500)
+      .json({ message: "Помилка сервера під час отримання замовлень" });
+  }
+};
