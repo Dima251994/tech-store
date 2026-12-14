@@ -205,14 +205,35 @@ export const getMyOrders = async (req: Request, res: Response) => {
     }
 
     const sql = `
-      SELECT
-        id,
-        created_at AS "createdAt",
-        total,
-        payment_method AS "paymentMethod"
-      FROM orders
-      WHERE user_id = $1
-      ORDER BY created_at DESC
+     SELECT
+    o.id,
+    o.created_at AS "createdAt",
+    o.total,
+    o.payment_method AS "paymentMethod",
+
+    COALESCE(
+        (
+            SELECT json_agg(
+                json_build_object(
+                    'productId', p.id,
+                    'name', p.name,
+                    'image', p.image,
+                    'quantity', oi.quantity,
+                    'price', oi.price::text
+                )
+                ORDER BY oi.id
+            )
+            FROM order_items oi
+            JOIN products p
+                ON oi.product_id = p.id
+            WHERE oi.order_id = o.id
+        ),
+        '[]'::json
+    ) AS items
+
+FROM orders o
+WHERE o.user_id = $1
+ORDER BY o.created_at DESC;
     `;
 
     const result = await pool.query(sql, [userId]);

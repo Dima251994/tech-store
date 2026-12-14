@@ -1,12 +1,22 @@
 import { useState, useEffect, useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
 import { Navigate } from "react-router-dom";
+import "./AccountPage.css";
+
+interface OrderItem {
+  productId: number;
+  name: string;
+  image: string;
+  quantity: number;
+  price: string;
+}
 
 interface Order {
   id: number;
   createdAt: string;
   total: string;
   paymentMethod: "cod" | "online";
+  items: OrderItem[];
 }
 
 const paymentLabels = {
@@ -80,6 +90,31 @@ function AccountPage() {
                 грн
               </p>
               <p>Спосіб оплати- {paymentLabels[order.paymentMethod]}</p>
+              <ul>
+                {order.items.map((item) => (
+                  <li key={`${order.id}-${item.productId}`}>
+                    <span>{item.name}</span>
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      width={56}
+                      height={56}
+                    />
+                    <span>
+                      {" "}
+                      — {item.quantity} шт. ×{" "}
+                      {Number(item.price).toLocaleString("uk-UA")} грн
+                      <p>
+                        Сума за товар (
+                        {(Number(item.price) * item.quantity).toLocaleString(
+                          "uk-UA",
+                        )}{" "}
+                        грн )
+                      </p>
+                    </span>
+                  </li>
+                ))}
+              </ul>
             </li>
           ))}
         </ul>
@@ -87,5 +122,75 @@ function AccountPage() {
     </div>
   );
 }
+
+// return (
+//   <div className="profile-container">
+//     <header className="profile-header">
+//       <h1 className="profile-title">Особистий кабінет</h1>
+//       <p className="profile-email">Ваш email: {auth.user.email}</p>
+//     </header>
+
+//     <h2 className="orders-heading">Мої замовлення</h2>
+
+//     {orders.length === 0 ? (
+//       <p className="orders-empty">У вас поки немає замовлень</p>
+//     ) : (
+//       <ul className="orders-list">
+//         {orders.map((order) => (
+//           <li key={order.id} className="order-card">
+//             <div className="order-header">
+//               <p className="order-id">Замовлення #{order.id}</p>
+//               <p className="order-date">
+//                 {new Date(order.createdAt).toLocaleDateString("uk-UA")}
+//               </p>
+//             </div>
+
+//             <div className="order-meta">
+//               <p>
+//                 <span>Сума замовлення:</span>{" "}
+//                 <strong>
+//                   {Number(order.total).toLocaleString("uk-UA")} грн
+//                 </strong>
+//               </p>
+//               <p>
+//                 <span>Спосіб оплати:</span> {paymentLabels[order.paymentMethod]}
+//               </p>
+//             </div>
+
+//             <ul className="order-items">
+//               {order.items.map((item) => (
+//                 <li
+//                   key={`${order.id}-${item.productId}`}
+//                   className="order-item"
+//                 >
+//                   <img
+//                     src={item.image}
+//                     alt={item.name}
+//                     width={56}
+//                     height={56}
+//                     className="order-item-img"
+//                   />
+//                   <div className="order-item-info">
+//                     <span className="order-item-name">{item.name}</span>
+//                     <span className="order-item-price">
+//                       {item.quantity} шт. ×{" "}
+//                       {Number(item.price).toLocaleString("uk-UA")} грн
+//                     </span>
+//                   </div>
+//                   <span className="order-item-total">
+//                     {(Number(item.price) * item.quantity).toLocaleString(
+//                       "uk-UA",
+//                     )}{" "}
+//                     грн
+//                   </span>
+//                 </li>
+//               ))}
+//             </ul>
+//           </li>
+//         ))}
+//       </ul>
+//     )}
+//   </div>
+// );
 
 export default AccountPage;
