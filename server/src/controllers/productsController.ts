@@ -192,3 +192,125 @@ export const deleteProduct = async (
     message: "Product deleted successfully",
   });
 };
+
+export const getAdminProducts = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const query = `
+      SELECT
+        id,
+        name,
+        price,
+        description,
+        category,
+        image,
+        in_stock,
+        stock_quantity,
+        specifications
+      FROM products
+    `;
+
+    const result = await pool.query(query);
+
+    const products = result.rows;
+
+    res.status(200).json(products);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const createAdminProduct = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const {
+      name,
+      description,
+      price,
+      category,
+      image,
+      inStock,
+      stockQuantity,
+      specifications,
+    } = req.body;
+
+    // Перевірки полів на валідність
+    const textFields = [name, description, category, image];
+
+    if (
+      textFields.some((field) => typeof field !== "string" || !field.trim())
+    ) {
+      return next(new AppError(400, "Invalid product text fields"));
+    }
+
+    if (
+      typeof price !== "number" ||
+      !Number.isFinite(price) ||
+      price <= 0 ||
+      typeof stockQuantity !== "number" ||
+      !Number.isInteger(stockQuantity) ||
+      stockQuantity < 0
+    ) {
+      return next(
+        new AppError(
+          400,
+          "price must be a finite number greater than 0, and stockQuantity must be a non-negative integer",
+        ),
+      );
+    }
+
+    if (typeof inStock !== "boolean") {
+      return next(new AppError(400, "inStock must be a boolean"));
+    }
+
+    if (
+      specifications !== undefined &&
+      specifications !== null &&
+      (typeof specifications !== "object" ||
+        Array.isArray(specifications) ||
+        Object.values(specifications).some(
+          (value) => typeof value !== "string",
+        ))
+    ) {
+      return next(new AppError(400, "Invalid specifications"));
+    }
+
+    const query = `
+  INSERT INTO products (
+    name,
+    description,
+    price,
+    category,
+    image,
+    in_stock,
+    stock_quantity,
+    specifications
+  )
+  VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+  RETURNING *;
+`;
+
+    const values = [
+      name,
+      description,
+      price,
+      category,
+      image,
+      inStock,
+      stockQuantity,
+      specifications ?? null,
+    ];
+
+    const result = await pool.query(query, values);
+
+    res.status(201).json(result.rows[0]);
+  } catch (error) {
+    next(error);
+  }
+};
