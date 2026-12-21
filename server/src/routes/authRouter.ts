@@ -9,6 +9,8 @@ import { authenticate, authorizeAdmin } from "../middleware/authMiddleware.js";
 import {
   getAdminProducts,
   createAdminProduct,
+  updateAdminProduct,
+  deleteAdminProduct,
 } from "../controllers/productsController.js";
 const router = express.Router();
 
@@ -29,6 +31,18 @@ router.post(
   authenticate,
   authorizeAdmin,
   createAdminProduct,
+);
+router.put(
+  "/api/admin/products/:id",
+  authenticate,
+  authorizeAdmin,
+  updateAdminProduct,
+);
+router.delete(
+  "/api/admin/products/:id",
+  authenticate,
+  authorizeAdmin,
+  deleteAdminProduct,
 );
 
 export default router;

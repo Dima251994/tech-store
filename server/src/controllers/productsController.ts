@@ -193,6 +193,7 @@ export const deleteProduct = async (
   });
 };
 
+// Admin control for products
 export const getAdminProducts = async (
   req: Request,
   res: Response,
@@ -310,6 +311,155 @@ export const createAdminProduct = async (
     const result = await pool.query(query, values);
 
     res.status(201).json(result.rows[0]);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const updateAdminProduct = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { id } = req.params;
+
+    const numId = Number(id);
+
+    if (
+      typeof id !== "string" ||
+      id.trim() === "" ||
+      !Number.isFinite(numId) ||
+      !Number.isInteger(numId) ||
+      numId <= 0
+    ) {
+      return next(new AppError(400, "Invalid product ID"));
+    }
+
+    const {
+      name,
+      description,
+      price,
+      category,
+      image,
+      inStock,
+      stockQuantity,
+      specifications,
+    } = req.body;
+
+    // Перевірки полів на валідність
+    const textFields = [name, description, category, image];
+
+    if (
+      textFields.some((field) => typeof field !== "string" || !field.trim())
+    ) {
+      return next(new AppError(400, "Invalid product text fields"));
+    }
+
+    if (
+      typeof price !== "number" ||
+      !Number.isFinite(price) ||
+      price <= 0 ||
+      typeof stockQuantity !== "number" ||
+      !Number.isInteger(stockQuantity) ||
+      stockQuantity < 0
+    ) {
+      return next(
+        new AppError(
+          400,
+          "price must be a finite number greater than 0, and stockQuantity must be a non-negative integer",
+        ),
+      );
+    }
+
+    if (typeof inStock !== "boolean") {
+      return next(new AppError(400, "inStock must be a boolean"));
+    }
+
+    if (
+      specifications !== undefined &&
+      specifications !== null &&
+      (typeof specifications !== "object" ||
+        Array.isArray(specifications) ||
+        Object.values(specifications).some(
+          (value) => typeof value !== "string",
+        ))
+    ) {
+      return next(new AppError(400, "Invalid specifications"));
+    }
+
+    const query = `
+  UPDATE products
+  SET
+    name = $1,
+    description = $2,
+    price = $3,
+    category = $4,
+    image = $5,
+    in_stock = $6,
+    stock_quantity = $7,
+    specifications = $8
+  WHERE id = $9
+  RETURNING *;
+`;
+
+    const values = [
+      name,
+      description,
+      price,
+      category,
+      image,
+      inStock,
+      stockQuantity,
+      specifications ?? null,
+      numId,
+    ];
+
+    const result = await pool.query(query, values);
+
+    if (result.rows.length === 0) {
+      return next(new AppError(404, "Product not found"));
+    }
+
+    res.status(200).json(result.rows[0]);
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const deleteAdminProduct = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { id } = req.params;
+
+    const numId = Number(id);
+
+    if (
+      typeof id !== "string" ||
+      id.trim() === "" ||
+      !Number.isFinite(numId) ||
+      !Number.isInteger(numId) ||
+      numId <= 0
+    ) {
+      return next(new AppError(400, "Invalid product ID"));
+    }
+
+    const query = `DELETE FROM products WHERE id = $1 RETURNING id`;
+    const values = [numId];
+
+    const result = await pool.query(query, values);
+
+    if (result.rows.length === 0) {
+      return next(new AppError(404, "Product not found"));
+    }
+
+    res.status(200).json({
+      message: "Product deleted",
+      id: result.rows[0].id,
+    });
   } catch (error) {
     next(error);
   }
