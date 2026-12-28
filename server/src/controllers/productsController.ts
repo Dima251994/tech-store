@@ -204,14 +204,14 @@ export const getAdminProducts = async (
       SELECT
         id,
         name,
-        price,
+        price::float8 AS price,
         description,
         category,
         image,
-        in_stock,
-        stock_quantity,
+        in_stock AS "inStock",
+        stock_quantity AS "stockQuantity",
         specifications
-      FROM products
+      FROM products;
     `;
 
     const result = await pool.query(query);
@@ -294,7 +294,16 @@ export const createAdminProduct = async (
     specifications
   )
   VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-  RETURNING *;
+    RETURNING
+    id,
+    name,
+    price::float8 AS price,
+    description,
+    category,
+    image,
+    in_stock AS "inStock",
+    stock_quantity AS "stockQuantity",
+    specifications;
 `;
 
     const values = [

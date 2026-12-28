@@ -9,6 +9,9 @@ import OrderSuccessPage from "./pages/OrderSuccessPage/OrderSuccessPage";
 
 import LoginPage from "./pages/LoginPage/LoginPage";
 import AccountPage from "./pages/AccountPage/AccountPage";
+import AdminProductsPage from "./pages/AdminProductsPage/AdminProductsPage";
+
+import AdminRoute from "./components/AdminRoute/AdminRoute";
 
 function App() {
   return (
@@ -23,6 +26,10 @@ function App() {
 
         <Route path="/login" element={<LoginPage />} />
         <Route path="/account" element={<AccountPage />} />
+
+        <Route element={<AdminRoute />}>
+          <Route path="/admin/products" element={<AdminProductsPage />} />
+        </Route>
 
         <Route path="*" element={<p>Сторінку не знайдено</p>} />
       </Routes>
