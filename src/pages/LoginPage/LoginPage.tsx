@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthContext";
 
+import { Link } from "react-router-dom";
+
 function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -76,6 +78,9 @@ function LoginPage() {
 
         <button type="submit">Увійти</button>
       </form>
+      <p>
+        Ще не маєте акаунта? <Link to="/register">Зареєструватися</Link>
+      </p>
     </main>
   );
 }

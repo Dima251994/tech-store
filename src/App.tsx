@@ -10,6 +10,7 @@ import OrderSuccessPage from "./pages/OrderSuccessPage/OrderSuccessPage";
 import LoginPage from "./pages/LoginPage/LoginPage";
 import AccountPage from "./pages/AccountPage/AccountPage";
 import AdminProductsPage from "./pages/AdminProductsPage/AdminProductsPage";
+import RegisterPage from "./pages/RegisterPage/RegisterPage";
 
 import AdminRoute from "./components/AdminRoute/AdminRoute";
 
@@ -25,6 +26,7 @@ function App() {
         <Route path="/order-success" element={<OrderSuccessPage />} />
 
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
         <Route path="/account" element={<AccountPage />} />
 
         <Route element={<AdminRoute />}>
