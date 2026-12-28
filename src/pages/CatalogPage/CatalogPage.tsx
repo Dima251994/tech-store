@@ -15,6 +15,12 @@ function CatalogPage() {
   const [maxPrice, setMaxPrice] = useState<number | null>(null);
   const [sortOption, setSortOption] = useState<string>("default");
 
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory, searchQuery, minPrice, maxPrice, sortOption]);
+
   useEffect(() => {
     const fetchProducts = async () => {
       try {
@@ -74,6 +80,18 @@ function CatalogPage() {
     return 0;
   });
 
+  // For pagination
+  const productsPerPage = 3;
+  const totalPages = Math.max(
+    1,
+    Math.ceil(sortedProducts.length / productsPerPage),
+  );
+
+  const startIndex = (currentPage - 1) * productsPerPage;
+  const endIndex = startIndex + productsPerPage;
+
+  const currentProducts = sortedProducts.slice(startIndex, endIndex);
+
   const handleCategoryClick = (category: string) => {
     setSelectedCategory(category);
     console.log(`Selected category: ${category}`);
@@ -131,8 +149,8 @@ function CatalogPage() {
         </select>
       </div>
       <ul className="products-list">
-        {sortedProducts.length > 0 ? (
-          sortedProducts.map((product) => (
+        {currentProducts.length > 0 ? (
+          currentProducts.map((product) => (
             <li key={product.id}>
               <ProductCard product={product} />
             </li>
@@ -141,6 +159,25 @@ function CatalogPage() {
           <p>Товарів по вашому запиту не знайдено</p>
         )}
       </ul>
+      <div className="pagination">
+        <button
+          type="button"
+          disabled={currentPage <= 1}
+          onClick={() => setCurrentPage((prev) => prev - 1)}
+        >
+          Попередня
+        </button>
+        <span>
+          {currentPage} / {totalPages}
+        </span>
+        <button
+          type="button"
+          disabled={currentPage >= totalPages}
+          onClick={() => setCurrentPage((prev) => prev + 1)}
+        >
+          Наступна
+        </button>
+      </div>
     </main>
   );
 }
