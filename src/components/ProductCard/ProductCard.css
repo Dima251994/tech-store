@@ -1,56 +1,128 @@
 .product-card {
-  background-color: #ffffff;
-  border: 1px solid #e0e0e0;
-  border-radius: 12px;
-  padding: 16px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-  overflow: hidden;
-
   display: flex;
   flex-direction: column;
-  height: 100%;
   align-items: stretch;
+  height: 100%;
+  padding: 20px;
+
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
 }
 
+.product-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+/* Зображення товару */
 .product-card img {
   width: 100%;
-  height: 180px;
+  height: 200px;
   display: block;
+  object-fit: contain;
+  background-color: #ffffff;
   border-radius: 8px;
-
-  object-fit: cover;
+  padding: 10px;
 }
 
-/* Button styles */
+/* Назва */
+.product-card h3 {
+  margin: 18px 0 10px;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
 
-.details-button {
-  margin-top: auto;
-  display: inline-flex;
+/* Опис */
+.product-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+/* Ціна */
+.product-card p:nth-of-type(2) {
+  color: var(--accent);
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+/* Кнопки */
+.details-button,
+.product-card button {
+  display: flex;
   justify-content: center;
   align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  background-color: #ffffff;
-  color: #1a1a1a;
-  border: 1px solid #e0e0e0;
-  border-radius: 6px;
+
+  width: 100%;
+  padding: 11px 16px;
+  margin-top: 10px;
+
+  border-radius: 8px;
   font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.25s ease;
+  font-weight: 600;
   text-align: center;
   text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+/* Детальніше */
+.details-button {
+  margin-top: auto;
+  background-color: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
 }
 
 .details-button:hover {
-  background-color: #1a1a1a;
-  color: #ffffff;
-  border-color: #1a1a1a;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background-color: var(--accent);
+  color: white;
 }
 
-.details-button:active {
-  transform: translateY(0);
-  box-shadow: none;
+/* Додати в кошик */
+.product-card button {
+  background-color: var(--accent);
+  color: white;
+  border: 1px solid var(--accent);
+}
+
+.product-card button:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.product-card button:disabled {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+.product-card h3 {
+  min-height: 3.1em;
+}
+
+.product-card p:first-of-type {
+  min-height: 4.5em;
+  line-height: 1.5;
+
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+
+  overflow: hidden;
+
+  overflow-wrap: anywhere;
+  word-break: normal;
 }

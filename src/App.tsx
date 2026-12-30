@@ -7,12 +7,14 @@ import CartPage from "./pages/CartPage/CartPage";
 import CheckoutPage from "./pages/CheckoutPage/CheckoutPage";
 import OrderSuccessPage from "./pages/OrderSuccessPage/OrderSuccessPage";
 
-import LoginPage from "./pages/LoginPage/LoginPage";
+import LoginPage from "./pages/Auth/LoginPage/LoginPage";
 import AccountPage from "./pages/AccountPage/AccountPage";
 import AdminProductsPage from "./pages/AdminProductsPage/AdminProductsPage";
-import RegisterPage from "./pages/RegisterPage/RegisterPage";
+import RegisterPage from "./pages/Auth/RegisterPage/RegisterPage";
 
 import AdminRoute from "./components/AdminRoute/AdminRoute";
+
+import "./App.css";
 
 function App() {
   return (

@@ -51,7 +51,9 @@ function Header() {
       </Link>
       {auth.isLoading ? null : auth.user ? (
         <>
-          <span>{auth.user.email}</span>
+          <Link to="/account" className="nav-link">
+            {auth.user.email}
+          </Link>
           <button onClick={handleLogout}>Вийти</button>
         </>
       ) : (

@@ -80,6 +80,9 @@ function CatalogPage() {
     return 0;
   });
 
+  const isPriceRangeInvalid =
+    minPrice !== null && maxPrice !== null && minPrice > maxPrice;
+
   // For pagination
   const productsPerPage = 3;
   const totalPages = Math.max(
@@ -102,52 +105,90 @@ function CatalogPage() {
 
   return (
     <main className="main-content">
-      <h2>Ласкаво просимо до TechStore</h2>
-      <p>Тут ви можете знайти найкращі технології для вашого дому та роботи.</p>
-      {categories.map((category) => (
-        <div key={category}>
-          <button type="button" onClick={() => handleCategoryClick(category)}>
-            {category}
+      <section className="catalog-intro">
+        <h2>Ласкаво просимо до TechStore</h2>
+        <p>
+          Тут ви можете знайти найкращі технології для вашого дому та роботи.
+        </p>
+      </section>
+
+      <section className="catalog-controls">
+        <div className="categories-list">
+          {categories.map((category) => (
+            <button
+              type="button"
+              key={category}
+              onClick={() => handleCategoryClick(category)}
+              className={
+                selectedCategory === category
+                  ? "category-button active"
+                  : "category-button"
+              }
+            >
+              {category}
+            </button>
+          ))}
+
+          <button
+            type="button"
+            onClick={() => setSelectedCategory(null)}
+            className={
+              selectedCategory === null
+                ? "category-button active"
+                : "category-button"
+            }
+          >
+            Усі товари
           </button>
         </div>
-      ))}
-      <button type="button" onClick={() => setSelectedCategory(null)}>
-        Усі товари
-      </button>
-      <input
-        type="text"
-        placeholder="Пошук товарів..."
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-      />
-      <div>
-        <input
-          type="number"
-          placeholder="Мінімальна ціна"
-          value={minPrice ?? ""}
-          onChange={(e) =>
-            setMinPrice(e.target.value ? Number(e.target.value) : null)
-          }
-        />
-        <input
-          type="number"
-          placeholder="Максимальна ціна"
-          value={maxPrice ?? ""}
-          onChange={(e) =>
-            setMaxPrice(e.target.value ? Number(e.target.value) : null)
-          }
-        />
-        <select
-          value={sortOption}
-          onChange={(e) => setSortOption(e.target.value)}
-        >
-          <option value="default">За замовчуванням</option>
-          <option value="price-asc">Ціна: від низької до високої</option>
-          <option value="price-desc">Ціна: від високої до низької</option>
-          <option value="name-asc">Назва: від А до Я</option>
-          <option value="name-desc">Назва: від Я до А</option>
-        </select>
-      </div>
+
+        <div className="filters">
+          <input
+            type="text"
+            placeholder="Пошук товарів..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+
+          <input
+            type="number"
+            placeholder="Мінімальна ціна"
+            min="0"
+            value={minPrice ?? ""}
+            onChange={(e) =>
+              setMinPrice(e.target.value ? Number(e.target.value) : null)
+            }
+          />
+
+          <input
+            type="number"
+            placeholder="Максимальна ціна"
+            min="0"
+            value={maxPrice ?? ""}
+            onChange={(e) =>
+              setMaxPrice(e.target.value ? Number(e.target.value) : null)
+            }
+          />
+
+          <select
+            value={sortOption}
+            onChange={(e) => setSortOption(e.target.value)}
+          >
+            <option value="default">За замовчуванням</option>
+            <option value="price-asc">Ціна: від низької до високої</option>
+            <option value="price-desc">Ціна: від високої до низької</option>
+            <option value="name-asc">Назва: від А до Я</option>
+            <option value="name-desc">Назва: від Я до А</option>
+          </select>
+        </div>
+      </section>
+
+      {isPriceRangeInvalid && (
+        <p className="filter-error">
+          Мінімальна ціна не може бути більшою за максимальну
+        </p>
+      )}
+
       <ul className="products-list">
         {currentProducts.length > 0 ? (
           currentProducts.map((product) => (
@@ -156,9 +197,12 @@ function CatalogPage() {
             </li>
           ))
         ) : (
-          <p>Товарів по вашому запиту не знайдено</p>
+          <li className="empty-products">
+            Товарів по вашому запиту не знайдено
+          </li>
         )}
       </ul>
+
       <div className="pagination">
         <button
           type="button"
@@ -167,9 +211,11 @@ function CatalogPage() {
         >
           Попередня
         </button>
+
         <span>
           {currentPage} / {totalPages}
         </span>
+
         <button
           type="button"
           disabled={currentPage >= totalPages}

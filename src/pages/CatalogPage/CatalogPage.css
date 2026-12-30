@@ -1,36 +1,196 @@
 .main-content {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 30px 20px;
+  padding: 40px 24px;
   min-height: 60vh;
 }
 
+/* Заголовок каталогу */
+.catalog-intro {
+  margin-bottom: 32px;
+}
+
+.catalog-intro h2 {
+  margin: 0 0 12px;
+  font-size: 2rem;
+  color: var(--text-primary);
+}
+
+.catalog-intro p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Блок категорій і фільтрів */
+.catalog-controls {
+  padding: 24px;
+  margin-bottom: 32px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+}
+
+/* Категорії */
+.categories-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.category-button {
+  padding: 10px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.category-button:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.category-button.active {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+
+/* Поля фільтрів */
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 12px;
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.filters input::placeholder {
+  color: var(--text-secondary);
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: var(--accent);
+}
+
+/* Повідомлення */
+.filter-error {
+  color: #f87171;
+  margin: 0 0 20px;
+}
+
+.empty-products {
+  grid-column: 1 / -1;
+  color: var(--text-secondary);
+  text-align: center;
+  padding: 40px 20px;
+}
+
+/* Список товарів */
 .products-list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 
-@media (max-width: 900px) {
-  .products-list {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.products-list li {
+  min-width: 0;
 }
 
-@media (max-width: 600px) {
-  .products-list {
-    grid-template-columns: 1fr;
-  }
-}
-
+/* Пагінація */
 .pagination {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 15px;
+  gap: 16px;
   margin-top: 40px;
   padding-bottom: 20px;
+}
+
+.pagination span {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.pagination button {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.pagination button:disabled {
+  background-color: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: not-allowed;
+}
+
+/* Адаптивність */
+@media (max-width: 900px) {
+  .products-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    padding: 24px 16px;
+  }
+
+  .catalog-intro h2 {
+    font-size: 1.5rem;
+  }
+
+  .catalog-controls {
+    padding: 16px;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  .products-list {
+    grid-template-columns: 1fr;
+  }
+
+  .pagination {
+    gap: 10px;
+  }
+
+  .pagination button {
+    padding: 9px 12px;
+    font-size: 13px;
+  }
 }

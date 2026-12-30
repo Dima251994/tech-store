@@ -1,0 +1,246 @@
+.admin-page {
+  max-width: 1200px;
+  min-height: 60vh;
+  margin: 0 auto;
+  padding: 40px 24px;
+}
+
+.admin-title {
+  margin: 0 0 28px;
+  color: var(--text-primary);
+  font-size: 2rem;
+}
+
+.add-product-button {
+  padding: 12px 20px;
+  margin-bottom: 28px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-product-button:hover {
+  background-color: var(--accent-hover);
+}
+
+.admin-product-card {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 20px;
+  margin-bottom: 16px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.admin-product-card img {
+  width: 120px;
+  height: 120px;
+  padding: 8px;
+  object-fit: contain;
+  background-color: white;
+  border-radius: 8px;
+}
+
+.admin-product-card h3 {
+  margin: 0 0 12px;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+.admin-product-card p {
+  margin: 6px 0;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.edit-button,
+.delete-button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.edit-button {
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: white;
+}
+
+.edit-button:hover {
+  background-color: var(--accent-hover);
+}
+
+.delete-button {
+  border: 1px solid #ef4444;
+  background-color: transparent;
+  color: #f87171;
+}
+
+.delete-button:hover {
+  background-color: #ef4444;
+  color: white;
+}
+
+@media (max-width: 700px) {
+  .admin-page {
+    padding: 24px 16px;
+  }
+
+  .admin-title {
+    font-size: 1.5rem;
+  }
+
+  .admin-product-card {
+    grid-template-columns: 80px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .admin-product-card img {
+    width: 80px;
+    height: 80px;
+  }
+
+  .admin-product-card > div:last-child {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+  }
+
+  .edit-button,
+  .delete-button {
+    flex: 1;
+  }
+}
+
+.admin-product-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.admin-product-actions button {
+  white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+  .admin-product-actions {
+    width: 100%;
+  }
+}
+
+/* Для форм стиль */
+
+.product-form {
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 28px;
+  padding: 24px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.product-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.product-form input,
+.product-form textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.product-form input:focus,
+.product-form textarea:focus {
+  border-color: var(--accent);
+}
+
+.product-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+/* Button style */
+
+.form-primary-button,
+.form-secondary-button,
+.form-cancel-button {
+  width: fit-content;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.form-primary-button {
+  border: 1px solid var(--accent);
+  background-color: var(--accent);
+  color: white;
+}
+
+.form-primary-button:hover {
+  background-color: var(--accent-hover);
+}
+
+.form-secondary-button {
+  border: 1px solid var(--accent);
+  background-color: transparent;
+  color: var(--accent);
+}
+
+.form-secondary-button:hover {
+  background-color: var(--accent);
+  color: white;
+}
+
+.form-cancel-button {
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-secondary);
+}
+
+.form-cancel-button:hover {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+}
+
+@media (max-width: 600px) {
+  .product-form {
+    padding: 18px;
+  }
+
+  .form-primary-button,
+  .form-secondary-button,
+  .form-cancel-button {
+    width: 100%;
+  }
+}

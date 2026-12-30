@@ -116,12 +116,16 @@ function CheckoutPage() {
   }
 
   return (
-    <>
-      <div className="checkout-page">
-        <p>Сторінка замовлення</p>
+    <main className="checkout-page">
+      <div className="checkout-container">
+        <h1>Оформлення замовлення</h1>
+        <p className="checkout-description">
+          Заповніть контактні дані та виберіть спосіб оплати.
+        </p>
+
         <form className="checkout-form" onSubmit={handleSubmit}>
           <div className="form-group">
-            <label htmlFor="fullName">Ім'я та прізвище:</label>
+            <label htmlFor="fullName">Ім'я та прізвище</label>
             <input
               id="fullName"
               type="text"
@@ -134,7 +138,7 @@ function CheckoutPage() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="phone">Номер телефону:</label>
+            <label htmlFor="phone">Номер телефону</label>
             <input
               id="phone"
               type="tel"
@@ -147,7 +151,7 @@ function CheckoutPage() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="city">Місто:</label>
+            <label htmlFor="city">Місто</label>
             <input
               id="city"
               type="text"
@@ -160,7 +164,7 @@ function CheckoutPage() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="address">Адреса доставки:</label>
+            <label htmlFor="address">Адреса доставки</label>
             <input
               id="address"
               type="text"
@@ -173,7 +177,7 @@ function CheckoutPage() {
           </div>
 
           <div className="form-group">
-            <label htmlFor="paymentMethod">Спосіб оплати: </label>
+            <label htmlFor="paymentMethod">Спосіб оплати</label>
             <select
               id="paymentMethod"
               name="paymentMethod"
@@ -192,7 +196,7 @@ function CheckoutPage() {
           </button>
         </form>
       </div>
-    </>
+    </main>
   );
 }
 

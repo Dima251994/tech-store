@@ -58,29 +58,51 @@ function ProductPage() {
   const specifications = Object.entries(product.specifications || {});
 
   return (
-    <main className="main-content">
-      <Link to="/">Назад до каталогу</Link>
-      <h2>{product.name}</h2>
-      <p>{product.description}</p>
-      <p>
-        Ціна:{" "}
-        {product.price.toLocaleString("uk-UA", {
-          style: "currency",
-          currency: "UAH",
-        })}
-      </p>
-      <p>{product.inStock ? "Є в наявності" : "Немає в наявності"}</p>
+    <main className="main-content product-page">
+      <Link to="/" className="back-link">
+        ← Назад до каталогу
+      </Link>
+
+      <section className="product-details">
+        <div className="product-image">
+          <img src={product.image} alt={product.name} />
+        </div>
+
+        <div className="product-info">
+          <h2>{product.name}</h2>
+
+          <p className="product-description">{product.description}</p>
+
+          <p className="product-price">
+            {product.price.toLocaleString("uk-UA", {
+              style: "currency",
+              currency: "UAH",
+            })}
+          </p>
+
+          <p
+            className={
+              product.inStock ? "stock-available" : "stock-unavailable"
+            }
+          >
+            {product.inStock ? "Є в наявності" : "Немає в наявності"}
+          </p>
+        </div>
+      </section>
+
       {specifications.length > 0 && (
-        <div>
-          <h3>Характеристики:</h3>
+        <section className="product-specifications">
+          <h3>Характеристики</h3>
+
           <ul>
             {specifications.map(([key, value]) => (
               <li key={key}>
-                <strong>{key}:</strong> {value}
+                <strong>{key}</strong>
+                <span>{value}</span>
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       )}
     </main>
   );

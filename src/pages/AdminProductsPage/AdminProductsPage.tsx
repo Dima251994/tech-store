@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Product } from "../../types/product";
 
+import "./AdminProductsPage.css";
+
 const AdminProductsPage = () => {
   const [products, setProducts] = useState<Product[]>([]);
 
@@ -190,10 +192,11 @@ const AdminProductsPage = () => {
   }
 
   return (
-    <div>
-      <h1>Керування товарами</h1>
+    <div className="admin-page">
+      <h1 className="admin-title">Керування товарами</h1>
 
       <button
+        className="add-product-button"
         onClick={() => {
           setIsCreating(true);
           setNewProduct({
@@ -213,7 +216,7 @@ const AdminProductsPage = () => {
 
       {/* Форма для додавання товару*/}
       {isCreating && (
-        <form>
+        <form className="product-form create-product-form">
           <h2>Додавання нового товару</h2>
 
           <label>
@@ -332,6 +335,7 @@ const AdminProductsPage = () => {
             />
           </label>
           <button
+            className="form-secondary-button"
             type="button"
             onClick={() => {
               if (!specKey.trim() || !specValue.trim()) return;
@@ -359,10 +363,15 @@ const AdminProductsPage = () => {
               ),
             )}
           </ul>
-          <button type="button" onClick={handleCreate}>
+          <button
+            className="form-primary-button"
+            type="button"
+            onClick={handleCreate}
+          >
             Створити товар
           </button>
           <button
+            className="form-cancel-button"
             type="button"
             onClick={() => {
               setIsCreating(false);
@@ -376,7 +385,7 @@ const AdminProductsPage = () => {
       )}
 
       {editingProduct && formData && (
-        <form>
+        <form className="product-form edit-product-form">
           <h2>Редагування товару</h2>
 
           <label>
@@ -408,6 +417,7 @@ const AdminProductsPage = () => {
           </label>
 
           <button
+            className="form-cancel-button"
             type="button"
             onClick={() => {
               setEditingProductId(null);
@@ -416,14 +426,18 @@ const AdminProductsPage = () => {
           >
             Скасувати
           </button>
-          <button type="button" onClick={handleUpdate}>
+          <button
+            className="form-primary-button"
+            type="button"
+            onClick={handleUpdate}
+          >
             Зберегти зміни
           </button>
         </form>
       )}
 
       {products.map((product) => (
-        <div key={product.id}>
+        <div key={product.id} className="admin-product-card">
           <img src={product.image} alt={product.name} width="100" />
 
           <h3>{product.name}</h3>
@@ -437,8 +451,9 @@ const AdminProductsPage = () => {
           <p>
             Наявність: {product.inStock ? "В наявності" : "Немає в наявності"}
           </p>
-          <div>
+          <div className="admin-product-actions">
             <button
+              className="edit-button"
               onClick={() => {
                 setEditingProductId(product.id);
                 setFormData({
@@ -451,7 +466,12 @@ const AdminProductsPage = () => {
             >
               Редагувати
             </button>
-            <button onClick={() => handleDelete(product.id)}>Видалити</button>
+            <button
+              className="delete-button"
+              onClick={() => handleDelete(product.id)}
+            >
+              Видалити
+            </button>
           </div>
         </div>
       ))}
